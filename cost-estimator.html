@@ -183,12 +183,12 @@
 class Component extends DCLogic {
   PROGRAMS = {
     PPL: { label: "Private", ac: 70, aatd: 0, ins: 78, acRate: 129, insRate: 85, ours: 15660, note: "our Cessna 152 estimate of $15,660" },
-    IFR: { label: "Instrument", ac: 20, aatd: 0, ins: 50, acRate: 169, insRate: 85, ours: 10000, note: "our Standard IFR package price of $10,000" },
+    IFR: { label: "Instrument", ac: 25, aatd: 0, ins: 55, acRate: 169, insRate: 85, ours: 10950, note: "our Standard IFR package price of $10,950" },
     CPL: { label: "Commercial", ac: 20, aatd: 0, ins: 28, acRate: 169, insRate: 90, ours: 5900, note: "our Commercial estimate of $5,900" },
     CFI: { label: "CFI", ac: 20, aatd: 0, ins: 30, acRate: 169, insRate: 90, ours: 6080, note: "our CFI estimate of $6,080" },
-    CFII: { label: "CFII", ac: 15, aatd: 5, ins: 28, acRate: 169, insRate: 90, ours: 5430, note: "our CFII estimate of $5,430" }
+    CFII: { label: "CFII", ac: 15, aatd: 5, ins: 28, acRate: 169, insRate: 90, ours: 5380, note: "our CFII estimate of $5,380" }
   };
-  AATD_RATE = 75;
+  AATD_RATE = 65;
   AIRCRAFT = [
     { name: "Cessna 152", rate: 129 },
     { name: "Cessna 172 N84907", rate: 159 },
@@ -247,7 +247,7 @@ class Component extends DCLogic {
       fields: [
         { id: "acRate", label: "Aircraft rate", prefix: "$", suffix: "/hr", value: s.acRate, min: 90, max: 300, step: 1, onInput: this.set("acRate"), hint: "Our fleet runs $129 to $169 an hour, fuel included." },
         { id: "acHours", label: "Aircraft hours", prefix: "", suffix: "hrs", value: s.acHours, min: 10, max: 150, step: 1, onInput: this.set("acHours"), hint: "The FAA minimum for a private certificate is 40. Most students fly 70 to 80." },
-        { id: "aatdHours", label: "AATD simulator hours", prefix: "", suffix: "hrs", value: s.aatdHours || 0, min: 0, max: 40, step: 1, onInput: this.set("aatdHours"), hint: "FAA approved AATD at $75 an hour. Used in Instrument and CFII training." },
+        { id: "aatdHours", label: "AATD simulator hours", prefix: "", suffix: "hrs", value: s.aatdHours || 0, min: 0, max: 40, step: 1, onInput: this.set("aatdHours"), hint: "FAA approved AATD at $65 an hour. Used in Instrument and CFII training." },
         { id: "insRate", label: "Instructor rate", prefix: "$", suffix: "/hr", value: s.insRate, min: 40, max: 150, step: 1, onInput: this.set("insRate"), hint: "Our instructors are $85 to $90 an hour depending on the rating." },
         { id: "insHours", label: "Instruction hours", prefix: "", suffix: "hrs", value: s.insHours, min: 10, max: 160, step: 0.5, onInput: this.set("insHours"), hint: "Flight instruction, briefings and checkride prep combined." }
       ],
